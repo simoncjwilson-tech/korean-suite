@@ -213,219 +213,13 @@
 </div>
 <script src="../shared/logger.js"></script>
 <script>
-const decks = {
-  food: { label: "음식 Food", cards: [
-    // NOTE 2026-06-25 (Saga A/E): graduated 7 overlearned basics into the 숙달 Mastered deck —
-    // 밥, 물, 맛있어요, 김치, 커피, 빵, 라면. Food deck now keeps the grammar-carrying / newer cards. 21 → 14.
-    { ko: "맥주", rom: "maekju", en: "Beer", ex: { ko: "맥주 두 잔 주세요.", en: "Two beers please." } },
-    { ko: "불고기", rom: "bulgogi", en: "Bulgogi (grilled beef)", ex: { ko: "불고기 먹으러 갈까요?", en: "Shall we go eat bulgogi?" } },
-    { ko: "맵다", rom: "maepda", en: "Spicy", ex: { ko: "이거 너무 매워요!", en: "This is too spicy!" } },
-    { ko: "소고기", rom: "sogogi", en: "Beef", ex: { ko: "소고기를 좋아해요.", en: "I like beef." } },
-    { ko: "비빔밥", rom: "bibimbap", en: "Bibimbap", ex: { ko: "비빔밥 하나 주세요.", en: "One bibimbap, please." } },
-    { ko: "반찬", rom: "banchan", en: "Side dishes", ex: { ko: "반찬이 많아요.", en: "There are a lot of side dishes." } },
-    { ko: "과일", rom: "gwail", en: "Fruit", ex: { ko: "시장에서 과일을 사요.", en: "I buy fruit at the market." } },
-    { ko: "채소", rom: "chaeso", en: "Vegetables", ex: { ko: "채소를 많이 먹어요.", en: "I eat a lot of vegetables." } },
-    { ko: "콩나물", rom: "kongnamul", en: "Bean sprouts", ex: { ko: "콩나물을 좋아해요.", en: "I like bean sprouts." } },
-    { ko: "국밥", rom: "gukbap", en: "Gukbap (rice soup / rice broth)", ex: { ko: "국밥을 자주 먹어요.", en: "I often eat gukbap." } },
-    { ko: "튀김", rom: "twigim", en: "Fried food / Tempura", ex: { ko: "튀김이 맛있어요.", en: "The fried food is delicious." } },
-    { ko: "배고파요", rom: "baegopayo", en: "I'm hungry", ex: { ko: "배고파요, 밥 먹을까요?", en: "I'm hungry, shall we eat?" } },
-    { ko: "주문하다", rom: "jumunhada", en: "To order", ex: { ko: "커피를 주문해요.", en: "I order a coffee." } },
-    { ko: "주문 도와드릴까요?", rom: "jumun dowadeurilkkayo?", en: "May I take your order?", ex: { ko: "네, 아메리카노 한 잔 주세요.", en: "Yes, one Americano, please." } },
-  ]},
-  places: { label: "장소 Places", cards: [
-    { ko: "병원", rom: "byeongwon", en: "Hospital", ex: { ko: "병원에 가야 해요.", en: "I need to go to the hospital." } },
-    { ko: "은행", rom: "eunhaeng", en: "Bank", ex: { ko: "은행에 가요.", en: "I'm going to the bank." } },
-    { ko: "약국", rom: "yakguk", en: "Pharmacy", ex: { ko: "약국이 어디에요?", en: "Where is the pharmacy?" } },
-    { ko: "우체국", rom: "ucheguk", en: "Post office", ex: { ko: "우체국에서 소포를 보내요.", en: "I send a parcel at the post office." } },
-    { ko: "서점", rom: "seojeom", en: "Bookstore", ex: { ko: "서점에서 책을 사요.", en: "I buy books at the bookstore." } },
-    { ko: "시장", rom: "sijang", en: "Market", ex: { ko: "시장에서 과일을 사요.", en: "I buy fruit at the market." } },
-    { ko: "백화점", rom: "baekhwajeom", en: "Department store", ex: { ko: "백화점에서 쇼핑해요.", en: "I shop at the department store." } },
-    { ko: "편의점", rom: "pyeonuijeom", en: "Convenience store", ex: { ko: "편의점에서 물을 사요.", en: "I buy water at the convenience store." } },
-    { ko: "시내", rom: "sinae", en: "Downtown", ex: { ko: "시내에서 친구를 만나요.", en: "I meet a friend downtown." } },
-    { ko: "공원", rom: "gongwon", en: "Park", ex: { ko: "공원에서 산책해요.", en: "I take a walk in the park." } },
-  ]},
-  essentials: { label: "기본 Essentials", cards: [
-    { ko: "네", rom: "ne", en: "Yes", ex: { ko: "네, 맞아요.", en: "Yes, that's right." } },
-    { ko: "아니요", rom: "aniyo", en: "No", ex: { ko: "아니요, 괜찮아요.", en: "No, it's okay." } },
-    { ko: "얼마예요?", rom: "eolmayeyo?", en: "How much is it?", ex: { ko: "이거 얼마예요?", en: "How much is this?" } },
-    { ko: "모르겠어요", rom: "moreugesseoyo", en: "I don't know", ex: { ko: "죄송해요, 모르겠어요.", en: "Sorry, I don't know." } },
-    { ko: "천천히", rom: "cheoncheonhi", en: "Slowly", ex: { ko: "천천히 말해 주세요.", en: "Please speak slowly." } },
-    { ko: "다시", rom: "dasi", en: "Again", ex: { ko: "다시 한번 말해 주세요.", en: "Please say it one more time." } },
-    { ko: "화장실", rom: "hwajangsil", en: "Toilet / Bathroom", ex: { ko: "화장실이 어디에요?", en: "Where is the bathroom?" } },
-    { ko: "대박", rom: "daebak", en: "Awesome! / Jackpot! (casual slang)", ex: { ko: "대박! 진짜 멋있어요!", en: "Awesome! That's so cool!" } },
-  ]},
-  cafe_plans: { label: "카페·약속 Cafe & Plans", cards: [
-    // Saga 2026-07-05: Simon-supplied current phrases from Korean listening notes.
-    { ko: "저는 단골 카페가 있어요.", rom: "jeoneun dangol kapega isseoyo.", en: "I have a regular cafe.", ex: { ko: "거의 매일 커피 마시러 가요.", en: "I go almost every day to drink coffee." } },
-    { ko: "단골 카페", rom: "dangol kape", en: "Regular cafe", ex: { ko: "여기 제 단골 카페예요.", en: "This is my regular cafe." } },
-    { ko: "자리요", rom: "jariyo", en: "A seat, please / about the seat", ex: { ko: "창가 자리요.", en: "A window seat, please." } },
-    { ko: "막", rom: "mak", en: "Just / just now", ex: { ko: "지금 막 도착했어요.", en: "I just arrived now." } },
-    { ko: "도착했어요", rom: "dochakaesseoyo", en: "I arrived", ex: { ko: "카페에 도착했어요.", en: "I arrived at the cafe." } },
-    { ko: "가도 돼요", rom: "gado dwaeyo", en: "It's okay to go / may go", ex: { ko: "천천히 가도 돼요.", en: "We can go slowly / take our time." } },
-    { ko: "예약", rom: "yeyak", en: "Reservation / booking", ex: { ko: "예약이 있어요.", en: "I have a reservation." } },
-    { ko: "늦었어요", rom: "neujeosseoyo", en: "I was late / it's late", ex: { ko: "회사에 늦었어요.", en: "I was late for work." } },
-    { ko: "이따", rom: "itta", en: "Later / a little later", ex: { ko: "그럼 이따 봐요.", en: "Then see you later." } },
-    { ko: "주문", rom: "jumun", en: "Order", ex: { ko: "주문했어요.", en: "I ordered." } },
-    { ko: "근처에", rom: "geuncheoe", en: "Nearby / near", ex: { ko: "이 근처에 약국이 있어요?", en: "Is there a pharmacy near here?" } },
-    { ko: "저는 저 아파트에 살아요.", rom: "jeoneun jeo apateue sarayo.", en: "I live in that apartment.", ex: { ko: "저는 = as for me; 저 아파트 = that apartment over there; -에 marks where someone lives.", en: "The first 저 means 'I' (humble); the second 저 means 'that over there'. Context distinguishes them." } },
-  ]},
-  verbs_hada: { label: "동사 하다 (Hada-verbs)", cards: [
-    { ko: "세수하다", rom: "sesu hada", en: "To wash one's face", ex: { ko: "아침에 세수해요.", en: "I wash my face in the morning." } },
-    { ko: "시작하다", rom: "sijakhada", en: "To start", ex: { ko: "수업을 시작해요.", en: "The class starts." } },
-    { ko: "운동하다", rom: "undong hada", en: "To exercise", ex: { ko: "매일 운동해요.", en: "I exercise every day." } },
-    { ko: "수영하다", rom: "suyeong hada", en: "To swim", ex: { ko: "바다에서 수영해요.", en: "I swim in the sea." } },
-    { ko: "공부하다", rom: "gongbu hada", en: "To study", ex: { ko: "카페에서 공부해요.", en: "I study at the café." } },
-    { ko: "필요하다", rom: "piryo hada", en: "To need / to be necessary (noun 필요 = need, necessity; negate as 필요 없다 = to not need)", ex: { ko: "우산이 필요해요.", en: "I need an umbrella." } },
-  ]},
-  verbs_motion: { label: "동사 이동 (Motion)", cards: [
-    { ko: "일어나다", rom: "ireonada", en: "To wake up", ex: { ko: "아침에 일어나요.", en: "I wake up in the morning." } },
-    { ko: "걷다", rom: "geotda", en: "To walk", ex: { ko: "공원에서 걸어요.", en: "I walk in the park." } },
-    { ko: "뛰다", rom: "ttwida", en: "To run / dash (casual)", ex: { ko: "버스를 타려고 뛰어요.", en: "I run to catch the bus." } },
-    { ko: "넘어지다", rom: "neomeojida", en: "To fall down", ex: { ko: "길에서 넘어졌어요.", en: "I fell down on the street." } },
-    { ko: "춤추다", rom: "chumchuda", en: "To dance", ex: { ko: "음악에 맞춰 춤춰요.", en: "I dance to the music." } },
-    { ko: "던지다", rom: "deonjida", en: "To throw", ex: { ko: "공을 던져요.", en: "I throw the ball." } },
-    { ko: "잡다", rom: "japda", en: "To catch / grab", ex: { ko: "공을 잡아요.", en: "I catch the ball." } },
-  ]},
-  verbs_daily: { label: "동사 일상 (Daily actions)", cards: [
-    { ko: "이를 닦다", rom: "ireul dakda", en: "To brush teeth", ex: { ko: "밥 먹고 이를 닦아요.", en: "I brush my teeth after eating." } },
-    { ko: "기다리다", rom: "gidarida", en: "To wait", ex: { ko: "조금만 기다려요.", en: "Wait just a moment." } },
-    { ko: "끝나다", rom: "kkeunnada", en: "To end / finish", ex: { ko: "수업이 끝나요.", en: "The class ends." } },
-    { ko: "배우다", rom: "baeuda", en: "To learn", ex: { ko: "한국어를 배워요.", en: "I learn Korean." } },
-  ]},
-  transport: { label: "교통 Transport", cards: [
-    { ko: "자동차", rom: "jadongcha", en: "Car", ex: { ko: "자동차로 가요.", en: "I go by car." } },
-    { ko: "주차장", rom: "juchajang", en: "Car park", ex: { ko: "주차장이 어디에요?", en: "Where is the car park?" } },
-    { ko: "지하철", rom: "jihacheol", en: "Subway", ex: { ko: "지하철을 타요.", en: "I take the subway." } },
-    { ko: "기차", rom: "gicha", en: "Train", ex: { ko: "기차를 타요.", en: "I take the train." } },
-    { ko: "타다", rom: "tada", en: "To ride / take", ex: { ko: "버스를 타요.", en: "I take the bus." } },
-    { ko: "역", rom: "yeok", en: "Station", ex: { ko: "역에서 만나요.", en: "Let's meet at the station." } },
-    { ko: "비행기", rom: "bihaenggi", en: "Airplane", ex: { ko: "비행기를 타요.", en: "I take the airplane." } },
-    { ko: "공항", rom: "gonghang", en: "Airport", ex: { ko: "공항에 가야 해요.", en: "I need to go to the airport." } },
-    { ko: "자전거", rom: "jajeongeo", en: "Bicycle", ex: { ko: "자전거를 타요.", en: "I ride a bicycle." } },
-    { ko: "출근하다", rom: "chulgeunhada", en: "To go to work", ex: { ko: "매일 9시에 출근해요.", en: "I go to work at 9 every day." } },
-    { ko: "퇴근하다", rom: "toegeunhada", en: "To finish work / leave work", ex: { ko: "6시에 퇴근해요.", en: "I finish work at 6." } },
-    { ko: "지하철로 출근해요", rom: "jihacheolro chulgeunhaeyo", en: "I commute to work by subway", ex: { ko: "저는 매일 지하철로 출근해요.", en: "I commute to work by subway every day." } },
-  ]},
-  delivery: { label: "배달·주문 Delivery & ordering", cards: [
-    // Added 2026-11-24 (Saga): Mwo Meokji / delivery-app vocabulary + parcels (Songdo apartment life). 해요체.
-    { ko: "배달", rom: "baedal", en: "Delivery", ex: { ko: "배달 시켜요.", en: "I order delivery." } },
-    { ko: "배달비", rom: "baedalbi", en: "Delivery fee", ex: { ko: "배달비가 얼마예요?", en: "How much is the delivery fee?" } },
-    { ko: "최소 주문 금액", rom: "choeso jumun geumaek", en: "Minimum order amount", ex: { ko: "최소 주문 금액이 만 오천 원이에요.", en: "The minimum order is 15,000 won." } },
-    { ko: "메뉴", rom: "menyu", en: "Menu", ex: { ko: "메뉴가 너무 많아요.", en: "There are too many items on the menu." } },
-    { ko: "리뷰", rom: "ripyu", en: "Review", ex: { ko: "리뷰를 읽어요.", en: "I read the reviews." } },
-    { ko: "쿠폰", rom: "kupon", en: "Coupon", ex: { ko: "쿠폰이 있어요.", en: "I have a coupon." } },
-    { ko: "할인", rom: "harin", en: "Discount", ex: { ko: "오늘 할인이 있어요.", en: "There is a discount today." } },
-    { ko: "장바구니", rom: "jangbaguni", en: "Shopping basket / cart (in an app)", ex: { ko: "장바구니에 넣어요.", en: "I put it in the cart." } },
-    { ko: "치킨", rom: "chikin", en: "Fried chicken", ex: { ko: "오늘 치킨 시킬까요?", en: "Shall we order chicken today?" } },
-    { ko: "떡볶이", rom: "tteokbokki", en: "Tteokbokki (spicy rice cakes)", ex: { ko: "떡볶이가 매워요.", en: "The tteokbokki is spicy." } },
-    { ko: "짜장면", rom: "jjajangmyeon", en: "Jjajangmyeon (black bean noodles)", ex: { ko: "짜장면을 좋아해요.", en: "I like jjajangmyeon." } },
-    { ko: "수저", rom: "sujeo", en: "Spoon and chopsticks (cutlery)", ex: { ko: "수저 주세요.", en: "Cutlery, please." } },
-    { ko: "문 앞에 놓아 주세요", rom: "mun ape noa juseyo", en: "Please leave it at the door", ex: { ko: "문 앞에 놓아 주세요. 감사합니다.", en: "Please leave it at the door. Thank you." } },
-    { ko: "배달 왔어요", rom: "baedal wasseoyo", en: "The delivery has arrived", ex: { ko: "배달 왔어요. 문 앞에 있어요.", en: "The delivery has arrived. It is at the door." } },
-    { ko: "얼마나 걸려요?", rom: "eolmana geollyeoyo?", en: "How long does it take?", ex: { ko: "배달이 얼마나 걸려요?", en: "How long does the delivery take?" } },
-    { ko: "택배", rom: "taekbae", en: "Parcel / courier delivery", ex: { ko: "택배가 왔어요.", en: "A parcel has arrived." } },
-    { ko: "경비실", rom: "gyeongbisil", en: "Building security office (parcels are often held here)", ex: { ko: "택배는 경비실에 있어요.", en: "The parcel is at the security office." } },
-  ]},
-  verbs_new: { label: "동사 새 (New verbs)", cards: [
-    // Added 2026-11-24 (Saga): 12 verbs for ordering, receiving and everyday handling. 해요체.
-    { ko: "시키다", rom: "sikida", en: "To order (food / delivery)", ex: { ko: "치킨을 시켜요.", en: "I order chicken." } },
-    { ko: "고르다", rom: "goreuda", en: "To choose", ex: { ko: "메뉴를 골라요.", en: "I choose from the menu." } },
-    { ko: "받다", rom: "batda", en: "To receive", ex: { ko: "택배를 받아요.", en: "I receive a parcel." } },
-    { ko: "보내다", rom: "bonaeda", en: "To send", ex: { ko: "메시지를 보내요.", en: "I send a message." } },
-    { ko: "찾다", rom: "chatda", en: "To look for / find", ex: { ko: "리뷰를 찾아요.", en: "I look for reviews." } },
-    { ko: "바꾸다", rom: "bakkuda", en: "To change / swap", ex: { ko: "주소를 바꿔요.", en: "I change the address." } },
-    { ko: "열다", rom: "yeolda", en: "To open", ex: { ko: "문을 열어요.", en: "I open the door." } },
-    { ko: "닫다", rom: "datda", en: "To close", ex: { ko: "창문을 닫아요.", en: "I close the window." } },
-    { ko: "걸리다", rom: "geollida", en: "To take (time)", ex: { ko: "삼십 분 걸려요.", en: "It takes thirty minutes." } },
-    { ko: "결제하다", rom: "gyeoljehada", en: "To pay (by card / in an app)", ex: { ko: "카드로 결제해요.", en: "I pay by card." } },
-    { ko: "추가하다", rom: "chugahada", en: "To add", ex: { ko: "소스를 추가해요.", en: "I add sauce." } },
-    { ko: "취소하다", rom: "chwisohada", en: "To cancel", ex: { ko: "주문을 취소해요.", en: "I cancel the order." } },
-  ]},
-  mastered: { label: "숙달 Mastered ✅", cards: [
-    { ko: "안녕하세요", rom: "annyeonghaseyo", en: "Hello / Good day", ex: { ko: "안녕하세요! 처음 뵙겠습니다.", en: "Hello! Nice to meet you." } },
-    { ko: "감사합니다", rom: "gamsahamnida", en: "Thank you (formal)", ex: { ko: "도와주셔서 감사합니다.", en: "Thank you for your help." } },
-    { ko: "죄송합니다", rom: "joesonghamnida", en: "I'm sorry (formal)", ex: { ko: "늦어서 죄송합니다.", en: "I'm sorry for being late." } },
-    { ko: "괜찮아요", rom: "gwaenchanayo", en: "It's okay / I'm fine", ex: { ko: "괜찮아요, 걱정 마세요.", en: "It's okay, don't worry." } },
-    { ko: "안녕히 가세요", rom: "annyeonghi gaseyo", en: "Goodbye (to one leaving)", ex: { ko: "내일 봐요. 안녕히 가세요!", en: "See you tomorrow. Goodbye!" } },
-    { ko: "어떻게 지내세요?", rom: "eotteoke jinaeseyo?", en: "How are you?", ex: { ko: "요즘 어떻게 지내세요?", en: "How have you been lately?" } },
-    { ko: "잘 지내요", rom: "jal jinaeyo", en: "I'm doing well", ex: { ko: "네, 잘 지내요. 감사해요.", en: "Yes, I'm doing well, thanks." } },
-    { ko: "반갑습니다", rom: "bangapseumnida", en: "Nice to meet you", ex: { ko: "처음 뵙겠습니다. 반갑습니다!", en: "Nice to meet you!" } },
-    { ko: "일", rom: "il", en: "One (Sino-Korean)", ex: { ko: "일 층에 있어요.", en: "It's on the first floor." } },
-    { ko: "이", rom: "i", en: "Two (Sino-Korean)", ex: { ko: "이 명이에요.", en: "There are two people." } },
-    { ko: "삼", rom: "sam", en: "Three (Sino-Korean)", ex: { ko: "삼 분만 기다려 주세요.", en: "Please wait just three minutes." } },
-    { ko: "사", rom: "sa", en: "Four (Sino-Korean)", ex: { ko: "사 번 버스예요.", en: "It's bus number four." } },
-    { ko: "오", rom: "o", en: "Five (Sino-Korean)", ex: { ko: "오 천 원이에요.", en: "It's 5,000 won." } },
-    { ko: "하나", rom: "hana", en: "One (Native Korean)", ex: { ko: "하나 주세요.", en: "Please give me one." } },
-    { ko: "둘", rom: "dul", en: "Two (Native Korean)", ex: { ko: "둘 다 맛있어요.", en: "Both are delicious." } },
-    { ko: "셋", rom: "set", en: "Three (Native Korean)", ex: { ko: "셋을 샀어요.", en: "I bought three." } },
-    { ko: "백", rom: "baek", en: "One hundred", ex: { ko: "백 원짜리예요.", en: "It's a 100-won coin." } },
-    { ko: "천", rom: "cheon", en: "One thousand", ex: { ko: "천 원이에요.", en: "It's 1,000 won." } },
-    // Graduated from 음식 Food on 2026-06-25 (Saga A/E) — overlearned basics.
-    { ko: "밥", rom: "bap", en: "Rice / Meal", ex: { ko: "밥 먹었어요?", en: "Have you eaten?" } },
-    { ko: "물", rom: "mul", en: "Water", ex: { ko: "물 한 잔 주세요.", en: "Please give me a glass of water." } },
-    { ko: "맛있어요", rom: "massisseoyo", en: "It's delicious", ex: { ko: "이 김치 정말 맛있어요!", en: "This kimchi is really delicious!" } },
-    { ko: "김치", rom: "kimchi", en: "Kimchi", ex: { ko: "김치를 좋아해요.", en: "I like kimchi." } },
-    { ko: "커피", rom: "keopi", en: "Coffee", ex: { ko: "커피 한 잔 마실게요.", en: "I'll have a cup of coffee." } },
-    { ko: "빵", rom: "ppang", en: "Bread", ex: { ko: "아침에 빵을 먹어요.", en: "I eat bread in the morning." } },
-    { ko: "라면", rom: "ramyeon", en: "Ramyeon (instant noodles)", ex: { ko: "라면을 끓여 먹어요.", en: "I make and eat ramyeon." } },
-    // Graduated 2026-11-24 (Saga): 22 verbs answered correctly in every session across >=4 sessions (Sep-Nov 2026) incl. 24 Nov. Light review tail.
-    { ko: "가다", rom: "gada", en: "To go", ex: { ko: "학교에 가요.", en: "I go to school." } },
-    { ko: "오다", rom: "oda", en: "To come", ex: { ko: "집에 와요.", en: "Come home." } },
-    { ko: "앉다", rom: "anda", en: "To sit", ex: { ko: "여기 앉아요.", en: "Sit here." } },
-    { ko: "서다", rom: "seoda", en: "To stand", ex: { ko: "여기 서요.", en: "Stand here." } },
-    { ko: "달리다", rom: "dallida", en: "To run", ex: { ko: "매일 달려요.", en: "I run every day." } },
-    { ko: "주다", rom: "juda", en: "To give", ex: { ko: "선물을 줘요.", en: "I give a gift." } },
-    { ko: "만나다", rom: "mannada", en: "To meet", ex: { ko: "친구를 만나요.", en: "I meet a friend." } },
-    { ko: "차다", rom: "chada", en: "To kick", ex: { ko: "공을 차요.", en: "I kick the ball." } },
-    { ko: "쉬다", rom: "swida", en: "To rest", ex: { ko: "좀 쉬어요.", en: "Rest a little." } },
-    { ko: "자다", rom: "jada", en: "To sleep", ex: { ko: "일찍 자요.", en: "I sleep early." } },
-    { ko: "빠르다", rom: "ppareuda", en: "To be fast", ex: { ko: "저 차는 빨라요.", en: "That car is fast." } },
-    { ko: "웃다", rom: "utda", en: "To laugh / smile", ex: { ko: "왜 웃어요?", en: "Why are you laughing?" } },
-    { ko: "마시다", rom: "masida", en: "To drink", ex: { ko: "물을 마셔요.", en: "I drink water." } },
-    { ko: "먹다", rom: "meokda", en: "To eat", ex: { ko: "밥을 먹어요.", en: "I eat rice." } },
-    { ko: "읽다", rom: "ikda", en: "To read", ex: { ko: "책을 읽어요.", en: "I read a book." } },
-    { ko: "쓰다", rom: "sseuda", en: "To write", ex: { ko: "편지를 써요.", en: "I write a letter." } },
-    { ko: "듣다", rom: "deutda", en: "To listen", ex: { ko: "음악을 들어요.", en: "I listen to music." } },
-    { ko: "보다", rom: "boda", en: "To watch / see", ex: { ko: "영화를 봐요.", en: "I watch a movie." } },
-    { ko: "바쁘다", rom: "bappeuda", en: "To be busy", ex: { ko: "요즘 너무 바빠요.", en: "I'm very busy these days." } },
-    { ko: "말하다", rom: "malhada", en: "To talk / speak", ex: { ko: "천천히 말해요.", en: "Speak slowly." } },
-    { ko: "노래하다", rom: "norae hada", en: "To sing", ex: { ko: "노래방에서 노래해요.", en: "I sing at the noraebang." } },
-    { ko: "일하다", rom: "ilhada", en: "To work", ex: { ko: "회사에서 일해요.", en: "I work at the office." } },
-  ]},
-  weather_connect: { label: "날씨·연결 Weather & Connectives", cards: [
-    // C (Saga 2026-06-25): fills the connectives / negation gap + seasonal vocab. TTMIK L2, 해요체.
-    { ko: "그래서", rom: "geuraeseo", en: "So / therefore", ex: { ko: "비가 와요. 그래서 집에 있어요.", en: "It's raining. So I'm staying home." } },
-    { ko: "하지만", rom: "hajiman", en: "But / however", ex: { ko: "비싸요. 하지만 사고 싶어요.", en: "It's expensive, but I want to buy it." } },
-    { ko: "그런데", rom: "geureonde", en: "But / by the way", ex: { ko: "더워요. 그런데 에어컨이 없어요.", en: "It's hot. But there's no air conditioner." } },
-    { ko: "그리고", rom: "geurigo", en: "And / and then", ex: { ko: "커피를 마셔요. 그리고 빵을 먹어요.", en: "I drink coffee. And I eat bread." } },
-    { ko: "-고", rom: "-go", en: "And (verb connector: do X and Y)", ex: { ko: "밥을 먹고 학교에 가요.", en: "I eat and go to school." } },
-    { ko: "안", rom: "an", en: "Not (안 + verb negation)", ex: { ko: "오늘은 일 안 해요.", en: "I'm not working today." } },
-    { ko: "-지 않다", rom: "-ji anta", en: "To not (do) — long negation", ex: { ko: "저는 커피를 마시지 않아요.", en: "I don't drink coffee." } },
-    { ko: "날씨", rom: "nalssi", en: "Weather", ex: { ko: "오늘 날씨가 좋아요.", en: "The weather is nice today." } },
-    { ko: "비", rom: "bi", en: "Rain", ex: { ko: "비가 와요.", en: "It's raining." } },
-    { ko: "눈", rom: "nun", en: "Snow", ex: { ko: "겨울에 눈이 와요.", en: "It snows in winter." } },
-    { ko: "더워요", rom: "deowoyo", en: "It's hot", ex: { ko: "여름은 너무 더워요.", en: "Summer is too hot." } },
-    { ko: "추워요", rom: "chuwoyo", en: "It's cold", ex: { ko: "오늘 정말 추워요.", en: "It's really cold today." } },
-    { ko: "흐려요", rom: "heuryeoyo", en: "It's cloudy", ex: { ko: "하늘이 흐려요.", en: "The sky is cloudy." } },
-  ]},
-  time_plans: { label: "시간·약속 Time & Plans", cards: [
-    // D (Saga 2026-06-25): plans / meeting / appointment vocab to complement the time deck in drill.
-    { ko: "약속", rom: "yaksok", en: "Appointment / plans / promise", ex: { ko: "오늘 약속이 있어요.", en: "I have plans today." } },
-    { ko: "만나다", rom: "mannada", en: "To meet", ex: { ko: "친구를 만나요.", en: "I meet a friend." } },
-    { ko: "시간 있어요?", rom: "sigan isseoyo?", en: "Do you have time?", ex: { ko: "내일 시간 있어요?", en: "Do you have time tomorrow?" } },
-    { ko: "언제", rom: "eonje", en: "When", ex: { ko: "언제 만날까요?", en: "When shall we meet?" } },
-    { ko: "어디서", rom: "eodiseo", en: "Where (at)", ex: { ko: "어디서 만날까요?", en: "Where shall we meet?" } },
-    { ko: "주말", rom: "jumal", en: "Weekend", ex: { ko: "주말에 뭐 해요?", en: "What are you doing this weekend?" } },
-    { ko: "다음에", rom: "daeume", en: "Next time", ex: { ko: "다음에 또 만나요.", en: "Let's meet again next time." } },
-    { ko: "늦다", rom: "neutda", en: "To be late", ex: { ko: "조금 늦을 것 같아요.", en: "I think I'll be a little late." } },
-    { ko: "괜찮아요?", rom: "gwaenchanayo?", en: "Is that okay?", ex: { ko: "세 시 괜찮아요?", en: "Is three o'clock okay?" } },
-    { ko: "예약하다", rom: "yeyakhada", en: "To reserve / book", ex: { ko: "식당을 예약했어요.", en: "I booked a restaurant." } },
-  ]},
-};
+// Decks are GENERATED from the master (Library/Korean/master/*.md) into ../shared/decks.json.
+// Do not hand-edit cards here: edit the master, then run Team/scripts/korean-master/publish-suite.sh.
+let decks = {}, DEFAULT_DECK = 'verbs_motion';
 
 // Saga 2026-07-26: default deck = verbs_motion — verbs_hada has recovered (see assessment); verbs_motion is now
 // the clearest weak spot (65.7%, no improvement trend), so surface it first to get it practised.
-let currentDeck = 'verbs_motion', currentCards = [], currentIndex = 0;
+let currentDeck = DEFAULT_DECK, currentCards = [], currentIndex = 0;
 let isFlipped = false, correct = 0, wrong = 0;
 let direction = 'ko';
 let itemsThisSession = []; // per-item results for error logging: {id, expected, correct}
@@ -603,18 +397,26 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft'  || e.key === '2') markWrong();
 });
 
-const catContainer = document.getElementById('categories');
-Object.entries(decks).forEach(([key, deck]) => {
-  const btn = document.createElement('button');
-  btn.className = 'cat-btn' + (key === currentDeck ? ' active' : '');
-  btn.dataset.deck = key; btn.textContent = deck.label;
-  btn.onclick = () => loadDeck(key);
-  catContainer.appendChild(btn);
-});
+function boot(data) {
+  data.flashcards.forEach(d => { decks[d.key] = { label: d.label, cards: d.cards }; if (d.default) DEFAULT_DECK = d.key; });
+  currentDeck = DEFAULT_DECK;
+  const catContainer = document.getElementById('categories');
+  Object.entries(decks).forEach(([key, deck]) => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (key === currentDeck ? ' active' : '');
+    btn.dataset.deck = key; btn.textContent = deck.label;
+    btn.onclick = () => loadDeck(key);
+    catContainer.appendChild(btn);
+  });
 
-// Deep link: ?deck=<key> preselects a deck (used by Norse OS "Revise" buttons).
-var _dk = new URLSearchParams(location.search).get('deck');
-loadDeck(_dk && decks[_dk] ? _dk : 'verbs_motion');
+  // Deep link: ?deck=<key> preselects a deck (used by Norse OS "Revise" buttons).
+  var _dk = new URLSearchParams(location.search).get('deck');
+  loadDeck(_dk && decks[_dk] ? _dk : DEFAULT_DECK);
+}
+fetch('../shared/decks.json', { cache: 'no-cache' })
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(boot)
+  .catch(e => { document.getElementById('categories').textContent = 'Could not load decks (' + e.message + '). Check your connection and reload.'; });
 </script>
 </body>
 </html>
