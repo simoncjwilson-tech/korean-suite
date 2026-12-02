@@ -612,7 +612,9 @@ Object.entries(decks).forEach(([key, deck]) => {
   catContainer.appendChild(btn);
 });
 
-loadDeck('verbs_motion');
+// Deep link: ?deck=<key> preselects a deck (used by Norse OS "Revise" buttons).
+var _dk = new URLSearchParams(location.search).get('deck');
+loadDeck(_dk && decks[_dk] ? _dk : 'verbs_motion');
 </script>
 </body>
 </html>
