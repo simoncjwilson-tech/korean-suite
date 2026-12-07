@@ -228,6 +228,24 @@
       "ko": "공원에서 산책해요.",
       "en": "I take a walk in the park."
      }
+    },
+    {
+     "ko": "호텔",
+     "rom": "hotel",
+     "en": "Hotel",
+     "ex": {
+      "ko": "호텔을 예약했어요.",
+      "en": "I booked a hotel."
+     }
+    },
+    {
+     "ko": "한국",
+     "rom": "hanguk",
+     "en": "Korea",
+     "ex": {
+      "ko": "한국에 살아요.",
+      "en": "I live in Korea."
+     }
     }
    ]
   },
@@ -306,6 +324,60 @@
      "ex": {
       "ko": "죄송해요, 모르겠어요.",
       "en": "Sorry, I don't know."
+     }
+    },
+    {
+     "ko": "원",
+     "rom": "won",
+     "en": "Won (Korean currency)",
+     "ex": {
+      "ko": "삼천 원이에요.",
+      "en": "It's 3,000 won."
+     }
+    },
+    {
+     "ko": "여기",
+     "rom": "yeogi",
+     "en": "Here",
+     "ex": {
+      "ko": "여기에 있어요.",
+      "en": "It's here."
+     }
+    },
+    {
+     "ko": "우리",
+     "rom": "uri",
+     "en": "We / our",
+     "ex": {
+      "ko": "우리 같이 가요.",
+      "en": "Let's go together."
+     }
+    },
+    {
+     "ko": "없다",
+     "rom": "eopda",
+     "en": "To not exist / not have",
+     "ex": {
+      "ko": "시간이 없어요.",
+      "en": "I don't have time."
+     }
+    },
+    {
+     "ko": "한국어",
+     "rom": "hangugeo",
+     "en": "Korean (language)",
+     "ex": {
+      "ko": "한국어를 공부해요.",
+      "en": "I study Korean."
+     }
+    },
+    {
+     "ko": "한번",
+     "rom": "hanbeon",
+     "en": "Once / one time",
+     "ex": {
+      "ko": "다시 한번 말해 주세요.",
+      "en": "Please say it one more time."
      }
     }
    ]
@@ -421,6 +493,15 @@
      "ex": {
       "ko": "카페에 도착했어요.",
       "en": "I arrived at the cafe."
+     }
+    },
+    {
+     "ko": "잔",
+     "rom": "jan",
+     "en": "Cup / glass (counter)",
+     "ex": {
+      "ko": "커피 두 잔 주세요.",
+      "en": "Two cups of coffee, please."
      }
     }
    ]
@@ -595,6 +676,15 @@
      "ex": {
       "ko": "한국어를 배워요.",
       "en": "I learn Korean."
+     }
+    },
+    {
+     "ko": "샤워",
+     "rom": "syawo",
+     "en": "Shower",
+     "ex": {
+      "ko": "저녁에 샤워해요.",
+      "en": "I take a shower in the evening."
      }
     }
    ]
@@ -870,6 +960,33 @@
      "ex": {
       "ko": "택배는 경비실에 있어요.",
       "en": "The parcel is at the security office."
+     }
+    },
+    {
+     "ko": "카드",
+     "rom": "kadeu",
+     "en": "Card",
+     "ex": {
+      "ko": "카드로 결제해요.",
+      "en": "I pay by card."
+     }
+    },
+    {
+     "ko": "앱",
+     "rom": "aep",
+     "en": "App",
+     "ex": {
+      "ko": "앱에서 주문해요.",
+      "en": "I order in the app."
+     }
+    },
+    {
+     "ko": "문",
+     "rom": "mun",
+     "en": "Door",
+     "ex": {
+      "ko": "문을 열어요.",
+      "en": "I open the door."
      }
     }
    ]
@@ -1452,6 +1569,15 @@
      }
     },
     {
+     "ko": "맑다",
+     "rom": "makda",
+     "en": "To be clear (weather)",
+     "ex": {
+      "ko": "오늘 날씨가 맑아요.",
+      "en": "The weather is clear today."
+     }
+    },
+    {
      "ko": "그런데",
      "rom": "geureonde",
      "en": "But / by the way",
@@ -1871,6 +1997,18 @@
     {
      "ko": "취소하다",
      "en": "To cancel"
+    },
+    {
+     "ko": "카드",
+     "en": "Card"
+    },
+    {
+     "ko": "앱",
+     "en": "App"
+    },
+    {
+     "ko": "문",
+     "en": "Door"
     }
    ]
   },
@@ -1931,6 +2069,10 @@
     {
      "ko": "도착했어요",
      "en": "I arrived / it has arrived"
+    },
+    {
+     "ko": "잔",
+     "en": "Cup / glass (counter)"
     }
    ]
   },
@@ -2443,5 +2585,5 @@
    ]
   }
  ],
- "hash": "2d2c9adeffbf160e"
+ "hash": "c891e1129c27bc92"
 }
